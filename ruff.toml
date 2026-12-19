@@ -1,0 +1,12 @@
+target-version = "py312"
+line-length = 88
+# Adversarial benchmark samples are data, not project source. They
+# deliberately contain injection sinks and odd constructs; linting or
+# reformatting them would change the very semantics under test.
+extend-exclude = ["benchmark/datasets"]
+
+[lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "BLE", "RUF", "S", "SIM", "UP"]
+
+[lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "S603"]

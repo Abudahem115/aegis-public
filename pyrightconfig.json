@@ -1,0 +1,22 @@
+{
+  "include": [
+    "benchmark",
+    "central",
+    "core_engine",
+    "local",
+    "tests"
+  ],
+  "exclude": [
+    "**/__pycache__",
+    "benchmark/datasets"
+  ],
+  "venvPath": ".",
+  "venv": ".venv",
+  "pythonVersion": "3.12",
+  "pythonPlatform": "All",
+  "typeCheckingMode": "strict",
+  "reportMissingTypeStubs": false,
+  "reportPrivateUsage": false,
+  "reportUnnecessaryIsInstance": false,
+  "reportUnusedFunction": false
+}

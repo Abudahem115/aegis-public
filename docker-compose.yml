@@ -1,0 +1,5 @@
+name: aegis
+
+# No runtime service has been implemented yet. Keeping this as valid Compose
+# prevents tooling from treating an empty placeholder as a deployable stack.
+services: {}

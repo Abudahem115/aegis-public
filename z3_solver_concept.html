@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Z3 SMT Solver Concept in AEGis</title>
+  <style>
+    body {
+      background-color: #0b0f19;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 960px;
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      padding: 24px;
+      text-align: center;
+    }
+    img, svg {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+    .notes {
+      margin-top: 24px;
+      text-align: left;
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 10px;
+      border-left: 4px solid #38bdf8;
+    }
+    .notes h3 {
+      margin-top: 0;
+      color: #38bdf8;
+    }
+    .notes p, .notes li {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+    code {
+      background: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #fbbf24;
+      font-family: Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="z3_solver_concept.svg" alt="Z3 SMT Solver Concept">
+    
+    <div class="notes">
+      <h3>💡 خلاصة الشرح للجنة المناقشة (Executive Summary):</h3>
+      <ul>
+        <li><strong>المشكلة في الأدوات العادية:</strong> الماسحات التقليدية (مثل Bandit) تنظر للكود كسطور مجردة؛ إذا رأت <code>os.system(user_input)</code> تطلق إنذاراً فوراً، حتى لو كان الكود مستحيل التنفيذ منطقياً (Dead Code).</li>
+        <li><strong>الحل بـ Z3 SMT Solver:</strong> يقوم AEGis بتحويل شروط المسار إلى معادلات رياضية منطقية ويسأل Z3: <em>"هل يمكن منطقياً أن يتحقق هذا المسار؟"</em></li>
+        <li><strong>النتيجة:</strong>
+          <ul>
+            <li>إذا قال Z3: <code>UNSAT</code> (غير قابل للتحقق) &larr; يتم استبعاد التنبيه تماماً ومنع <strong>الإنذارات الكاذبة (False Positives)</strong>.</li>
+            <li>إذا قال Z3: <code>SAT</code> (قابل للتحقق) &larr; يولد النظام <strong>شاهد إثبات (Witness)</strong> يؤكد وجود الثغرة بالدليل القاطع.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

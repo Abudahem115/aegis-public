@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools==83.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aegis-core-engine"
+version = "0.4.1"
+description = "Deterministic, coverage-aware Python security analysis and guarded repair"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "tree-sitter==0.25.2",
+    "tree-sitter-python==0.25.0",
+    "z3-solver==5.0.0.0",
+]
+
+[project.urls]
+Source = "https://github.com/Abudahem115/aegis-workspace"
+Issues = "https://github.com/Abudahem115/aegis-workspace/issues"
+
+[project.optional-dependencies]
+dev = [
+    "bandit==1.9.4",
+    "pip-audit==2.10.1",
+    "pyright==1.1.411",
+    "ruff==0.16.2",
+]
+
+[project.scripts]
+aegis = "local.cli.main:main"
+
+[tool.setuptools.packages.find]
+include = ["core_engine*", "local*", "central*"]

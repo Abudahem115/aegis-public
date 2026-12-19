@@ -1,0 +1,1 @@
+"""Local AEGis application adapters."""

@@ -1,0 +1,31 @@
+"""Pinned Python parser and grammar manifest."""
+
+IR_SCHEMA_VERSION = "0.8.0"
+MAX_PYTHON_DELIMITER_DEPTH = 128
+MAX_PYTHON_DOTTED_CHAIN_BYTES = 256
+MAX_PYTHON_DOTTED_CHAIN_SEGMENTS = 64
+MAX_PYTHON_INDENT_DEPTH = 100
+MAX_PYTHON_LINE_BYTES = 65_536
+MAX_PYTHON_POSTFIX_OPERATIONS = 64
+MAX_PYTHON_TOKENS = 200_000
+PARSER_NAME = "tree-sitter"
+TREE_SITTER_PACKAGE_VERSION = "0.25.2"
+GRAMMAR_NAME = "python"
+PYTHON_GRAMMAR_PACKAGE_VERSION = "0.25.0"
+PYTHON_GRAMMAR_SEMANTIC_VERSION = (0, 25, 0)
+PYTHON_GRAMMAR_ABI_VERSION = 15
+SOURCE_ENCODING = "utf-8"
+
+COMPREHENSION_SCOPE_NODE_TYPES = frozenset(
+    {
+        "dictionary_comprehension",
+        "generator_expression",
+        "list_comprehension",
+        "set_comprehension",
+    }
+)
+
+ANONYMOUS_SCOPE_NODE_TYPES = COMPREHENSION_SCOPE_NODE_TYPES | {
+    "lambda",
+    "type_alias_statement",
+}

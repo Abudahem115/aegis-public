@@ -1,0 +1,38 @@
+========================================================================
+  AEGis UC4 Live Demo: ยืนยันตัวอย่าง Input/Output เมื่อไม่มีชุดทดสอบ
+========================================================================
+
+1. أمر التشغيل في الطرفية (CMD):
+------------------------------------------------------------------------
+aegis scan C:\Projects\aegis\aegis-catalog\demo-uc4 --rule-policy development --fix
+
+أو بدون --fix ثم الضغط على y عندما يسألك:
+Repair these findings one at a time? ... [y/N]
+
+
+2. ما تكتبه بالتسلسل عندما يسألك النظام:
+------------------------------------------------------------------------
+
+الطلب الأول (وصف وظيفة الدالة):
+What should this function do? (Enter to leave unchanged):
+--> اكتب:
+Read text file content
+
+
+الطلب الثاني (أمثلة المدخلات والمخرجات بصيغة JSON):
+Enter 2-10 JSON examples, e.g. [{"args":[1],"kwargs":{},"expected":2}...]:
+--> انسخ والصق هذا السطر بالضبط:
+[{"args":["first.txt"],"kwargs":{},"expected":"hello"},{"args":["second.txt"],"kwargs":{},"expected":"world"}]
+
+
+الطلب الثالث (تأكيد العقد برمز الهاش):
+Type CONFIRM EXAMPLES <digest> to use them:
+--> انسخ العبارة المحددة الظاهرة على الشاشة، مثلاً:
+CONFIRM EXAMPLES 47a1ae1f4024
+
+
+الطلب الرابع (الموافقة النهائية بعد نجاح فحص Docker):
+Type APPLY WITH PARTIAL COVERAGE <hash> to write:
+--> انسخ عبارة الـ APPLY المطلوبة واضغط Enter ليتم تطبيق الترقيع رسمياً.
+
+========================================================================

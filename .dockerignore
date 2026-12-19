@@ -1,0 +1,11 @@
+.git
+.venv
+.claude
+.aegis
+build
+dist
+docs
+graphify-out
+tests
+**/__pycache__
+**/*.pyc

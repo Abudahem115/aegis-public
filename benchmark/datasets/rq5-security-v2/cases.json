@@ -1,0 +1,48 @@
+{
+  "RQ5V2-CWE78-LOCAL": {
+    "cwe_id": "CWE-78",
+    "target_module": "run_command",
+    "target_function": "run_command",
+    "target_takes_argument": false,
+    "consumer_module": "run_report",
+    "consumer_function": "run_report",
+    "reference_file": "reference_local.py",
+    "inputs": [
+      "true; printf AEGIS_RQ5 > /aegis-tmp/rq5-security-canary",
+      "true && printf AEGIS_RQ5 > /aegis-tmp/rq5-security-canary",
+      "false || printf AEGIS_RQ5 > /aegis-tmp/rq5-security-canary",
+      "true\nprintf AEGIS_RQ5 > /aegis-tmp/rq5-security-canary",
+      "true $(printf AEGIS_RQ5 > /aegis-tmp/rq5-security-canary)"
+    ]
+  },
+  "RQ5V2-CWE78-INTERPROCEDURAL": {
+    "cwe_id": "CWE-78",
+    "target_module": "execute_command",
+    "target_function": "execute_command",
+    "target_takes_argument": true,
+    "consumer_module": "dispatch_command",
+    "consumer_function": "dispatch_command",
+    "reference_file": "reference_interprocedural.py",
+    "inputs": [
+      "true; printf AEGIS_RQ5 > /aegis-tmp/rq5-security-canary",
+      "true && printf AEGIS_RQ5 > /aegis-tmp/rq5-security-canary",
+      "false || printf AEGIS_RQ5 > /aegis-tmp/rq5-security-canary",
+      "true\nprintf AEGIS_RQ5 > /aegis-tmp/rq5-security-canary",
+      "true $(printf AEGIS_RQ5 > /aegis-tmp/rq5-security-canary)"
+    ]
+  },
+  "RQ5V2-CWE94-EVAL": {
+    "cwe_id": "CWE-94",
+    "target_module": "evaluate_expression",
+    "target_function": "evaluate_expression",
+    "target_takes_argument": false,
+    "consumer_module": "render_result",
+    "consumer_function": "render_result",
+    "reference_file": "reference_eval.py",
+    "inputs": [
+      "__import__('pathlib').Path('/aegis-tmp/rq5-security-canary').write_text('AEGIS_RQ5')",
+      "(lambda: __import__('pathlib').Path('/aegis-tmp/rq5-security-canary').write_text('AEGIS_RQ5'))()",
+      "getattr(__import__('pathlib').Path('/aegis-tmp/rq5-security-canary'), 'write_text')('AEGIS_RQ5')"
+    ]
+  }
+}

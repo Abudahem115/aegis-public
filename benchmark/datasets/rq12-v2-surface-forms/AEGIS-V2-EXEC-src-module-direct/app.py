@@ -1,0 +1,2 @@
+v = input()
+exec(v)

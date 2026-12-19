@@ -1,0 +1,5 @@
+"""Hard initial budgets for bounded CFG construction."""
+
+MAX_CFG_NODES_PER_FUNCTION = 10_000
+MAX_CFG_EDGES_PER_FUNCTION = 20_000
+MAX_CFG_CONDITION_DEPTH = 256

@@ -1,0 +1,19 @@
+"""Backward-compatible solver-limit constant exports."""
+
+from ..contracts.solver_limits_constants import (
+    DEFAULT_SOLVER_RESOURCE_LIMIT,
+    DEFAULT_SOLVER_TIMEOUT_MS,
+    MAX_SOLVER_RESOURCE_LIMIT,
+    MAX_SOLVER_TIMEOUT_MS,
+    MIN_SOLVER_RESOURCE_LIMIT,
+    MIN_SOLVER_TIMEOUT_MS,
+)
+
+__all__ = [
+    "DEFAULT_SOLVER_RESOURCE_LIMIT",
+    "DEFAULT_SOLVER_TIMEOUT_MS",
+    "MAX_SOLVER_RESOURCE_LIMIT",
+    "MAX_SOLVER_TIMEOUT_MS",
+    "MIN_SOLVER_RESOURCE_LIMIT",
+    "MIN_SOLVER_TIMEOUT_MS",
+]

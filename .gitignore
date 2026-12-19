@@ -1,0 +1,36 @@
+.aegis/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Environments and local secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Editors and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Graphify — keep graph.json/graph.html/GRAPH_REPORT.md tracked,
+# but exclude local-only cost tracking and cache.
+# Ignoring the directory and re-including exactly those three is what makes
+# that comment true: the dated snapshot folders alongside them are ~185 MB,
+# and `git add -A` would otherwise sweep them into history permanently.
+graphify-out/*
+!graphify-out/graph.json
+!graphify-out/graph.html
+!graphify-out/GRAPH_REPORT.md

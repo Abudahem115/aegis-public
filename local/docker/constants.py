@@ -1,0 +1,14 @@
+"""Hard limits for inspecting the local Docker daemon boundary."""
+
+from typing import Final
+
+DOCKER_ENDPOINT_INSPECT_TIMEOUT_SECONDS: Final[float] = 30.0
+MAX_DOCKER_ENDPOINT_DETAIL_CHARS: Final[int] = 4_096
+DOCKER_DAEMON_PROBE_TIMEOUT_SECONDS: Final[float] = 15.0
+DOCKER_DAEMON_POLL_INTERVAL_SECONDS: Final[float] = 3.0
+DOCKER_DESKTOP_START_TIMEOUT_SECONDS: Final[float] = 180.0
+DOCKER_DESKTOP_PROGRESS_INTERVAL_SECONDS: Final[float] = 15.0
+COSIGN_VERIFY_TIMEOUT_SECONDS: Final[float] = 30.0
+MAX_COSIGN_DETAIL_CHARS: Final[int] = 4_096
+MINIMUM_COSIGN_VERSION: Final[tuple[int, int, int]] = (3, 1, 3)
+MAXIMUM_COSIGN_MAJOR_VERSION: Final[int] = 3

@@ -1,0 +1,3 @@
+"""Shared session state."""
+
+mysession = {}

@@ -1,0 +1,26 @@
+# Line endings are part of the build contract, not a formatting preference.
+#
+# The Docker scan image is built by COPYing working-tree bytes, and the signed
+# release binds a Cosign signature to the resulting image ID. With Git's
+# Windows default (core.autocrlf=true) and no attributes file, a fresh clone
+# checks out CRLF while a developer-written tree holds LF -- so the same commit
+# produced two different image IDs, and the signed artifact was not
+# reproducible from version control. Proven, not assumed: a clean clone of
+# ea2a73a built sha256:69432e59... against the signed sha256:b0605c7a...
+#
+# Every blob in this repository is already stored LF, so this changes no
+# committed content; it only stops checkout from rewriting it per-machine.
+* text=auto eol=lf
+
+# Binary content must never be line-ending converted.
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.tar binary
+*.whl binary
+
+# Graphify's generated graph is merged by a dedicated driver.
+graphify-out/graph.json merge=graphify
